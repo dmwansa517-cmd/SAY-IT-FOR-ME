@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}A little invitation for you{% endblock %}
+{% block content %}
+<section class="hero compact">
+  <div class="eyebrow">JUST FOR YOU</div>
+  <h1>Hey, <em>you.</em> ♥</h1>
+  <p class="muted">Someone has something they'd like to tell you.</p>
+</section>
+<section class="letter">
+  <div class="letter-top">A LITTLE NOTE</div>
+  <p class="message">{{ item["message"] }}</p>
+  <p class="signature">— {{ item["sender_name"] }}</p>
+</section>
+<section class="panel">
+  <h2>Your response</h2>
+  <p class="muted small">Choose what feels right. You don't owe anyone a yes.</p>
+  <form method="post" action="{{ url_for('respond', public_code=item['public_code']) }}">
+    <input type="hidden" name="csrf" value="{{ csrf() }}">
+    <div class="trap"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+    <label>Your name <span class="optional">(optional)</span>
+      <input name="recipient_name" maxlength="60" placeholder="Your name">
+    </label>
+    <div class="choices">
+      <label class="choice"><input type="radio" name="answer" value="Yes, I'd like to" required><span>❤️ Yes, I'd like to</span></label>
+      <label class="choice"><input type="radio" name="answer" value="Let's get to know each other first"><span>😊 Let's get to know each other first</span></label>
+      <label class="choice"><input type="radio" name="answer" value="I'm not ready"><span>I'm not ready yet</span></label>
+      <label class="choice"><input type="radio" name="answer" value="No, thank you"><span>No, thank you</span></label>
+    </div>
+    <label>What kind of date would you enjoy? <span class="optional">(optional)</span>
+      <select name="date_idea">
+        <option value="">Not sure / let's decide together</option>
+        <option>A coffee date</option><option>Dinner</option>
+        <option>A walk together</option><option>A call first</option>
+      </select>
+    </label>
+    <label>Anything you'd like to say? <span class="optional">(optional)</span>
+      <textarea name="reply_message" rows="3" maxlength="800" placeholder="Your reply..."></textarea>
+    </label>
+    <button type="submit">Send my response ♥</button>
+  </form>
+</section>
+{% endblock %}

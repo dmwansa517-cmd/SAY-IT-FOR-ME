@@ -1,0 +1,3 @@
+{% extends "base.html" %}
+{% block title %}Link not found{% endblock %}
+{% block content %}<section class="hero"><h1>This link<br><em>isn't available.</em></h1><p class="muted">It may be incorrect or no longer exist.</p><a class="textlink" href="{{ url_for('home') }}">Back to home →</a></section>{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Create an invitation · Say It For Me{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="eyebrow">A LITTLE COURAGE GOES A LONG WAY</div>
+  <h1>Some things are easier<br>to <em>say with a link.</em></h1>
+  <p class="muted">Create a private invitation for someone you like, someone you want to ask out, or someone you owe an apology.</p>
+</section>
+<section class="panel">
+  <h2>Create your invitation</h2>
+  <form method="post" action="{{ url_for('create_invitation') }}">
+    <input type="hidden" name="csrf" value="{{ csrf() }}">
+    <div class="trap"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+    <label>Your name <span class="optional">(optional)</span>
+      <input name="sender_name" maxlength="60" placeholder="How should they know you?">
+    </label>
+    <label>What is this invitation about?
+      <select name="invitation_type" required>
+        <option>A little confession</option>
+        <option>A date invitation</option>
+        <option>A relationship invitation</option>
+        <option>An apology</option>
+        <option>A second chance</option>
+      </select>
+    </label>
+    <label>Your message
+      <textarea name="message" maxlength="1200" required rows="5" placeholder="Write what you want them to know. Be yourself..."></textarea>
+    </label>
+    <button type="submit">Create my link <span>→</span></button>
+  </form>
+  <p class="tiny">The person receiving your link does not need an account or Facebook friendship.</p>
+</section>
+{% endblock %}

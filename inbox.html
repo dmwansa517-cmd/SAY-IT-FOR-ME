@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Your responses · Say It For Me{% endblock %}
+{% block content %}
+<section class="hero compact">
+  <div class="eyebrow">YOUR PRIVATE INBOX</div>
+  <h1>Responses <em>♥</em></h1>
+  <p class="muted">For: {{ item["invitation_type"] }}</p>
+</section>
+{% if responses %}
+  {% for r in responses %}
+  <article class="panel response">
+    <div class="response-head"><strong>{{ r["recipient_name"] }}</strong><span class="tiny">{{ r["created_at"] }}</span></div>
+    <h2>{{ r["answer"] }}</h2>
+    {% if r["date_idea"] %}<p><strong>Date idea:</strong> {{ r["date_idea"] }}</p>{% endif %}
+    {% if r["reply_message"] %}<p class="message">{{ r["reply_message"] }}</p>{% endif %}
+  </article>
+  {% endfor %}
+{% else %}
+  <section class="panel"><p class="muted">No responses yet. When someone replies, you'll see it here.</p></section>
+{% endif %}
+{% endblock %}

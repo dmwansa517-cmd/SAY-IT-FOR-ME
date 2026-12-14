@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Your invitation is ready{% endblock %}
+{% block content %}
+<section class="hero compact">
+  <div class="success-mark">✓</div>
+  <h1>Your invitation<br><em>is ready.</em></h1>
+  <p class="muted">Send this link wherever you like. They can open it in a browser without signing in.</p>
+</section>
+<section class="panel">
+  <label>Your invitation link</label>
+  <div class="copyrow"><input id="publicLink" readonly value="{{ public_link }}"><button class="secondary" type="button" onclick="copyLink()">Copy</button></div>
+  <a class="button whatsapp" href="{{ whatsapp_link }}" target="_blank" rel="noopener">Share with WhatsApp ↗</a>
+  <div class="divider"></div>
+  <h2>Check their response</h2>
+  <p class="muted small">Keep this private inbox link. Anyone with it may be able to view the responses to your invitation.</p>
+  <div class="copyrow"><input id="inboxLink" readonly value="{{ inbox_link }}"><button class="secondary" type="button" onclick="copyInbox()">Copy</button></div>
+  <p id="copied" class="tiny" aria-live="polite"></p>
+  <a class="textlink" href="{{ inbox_link }}">Open my response inbox →</a>
+</section>
+<script>
+async function copyValue(id) {
+  const el = document.getElementById(id);
+  try { await navigator.clipboard.writeText(el.value); document.getElementById('copied').textContent = 'Copied.'; }
+  catch { el.select(); document.execCommand('copy'); document.getElementById('copied').textContent = 'Copied.'; }
+}
+function copyLink(){copyValue('publicLink')}
+function copyInbox(){copyValue('inboxLink')}
+</script>
+{% endblock %}

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff7f8">
+  <title>{% block title %}Say It For Me{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="shell">
+    <header class="brand"><span class="heart">♥</span> SAY IT FOR ME</header>
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}<div class="notice">{{ messages[0] }}</div>{% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+    <footer>Simple words. Honest feelings. No pressure.</footer>
+  </main>
+</body>
+</html>
